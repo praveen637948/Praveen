@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday dii 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rose:    #C8506B;
+    --blush:   #F2C4CE;
+    --gold:    #C9A84C;
+    --cream:   #FDF6F0;
+    --deep:    #1A0A10;
+    --mauve:   #7B3B5E;
+    --petal:   #FADADD;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: var(--deep);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ──── PAGES ──── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ──── LANDING ──── */
+  #landing {
+    min-height: 100vh;
+    background: radial-gradient(ellipse at 30% 20%, #3d0a1f 0%, #1A0A10 60%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+
+  /* animated petals */
+  .petal {
+    position: absolute; pointer-events: none;
+    font-size: 1.2rem; opacity: 0;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: 0.7; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  .landing-inner { position: relative; z-index: 2; text-align: center; padding: 2rem; }
+
+  .landing-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.4rem;
+  }
+
+  .landing-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 1.05;
+    color: var(--cream);
+  }
+  .landing-title em {
+    display: block; font-style: italic; color: var(--rose);
+  }
+
+  .landing-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.5vw, 1.35rem);
+    color: var(--blush); font-weight: 300;
+    margin: 1.6rem auto 3rem; max-width: 480px; line-height: 1.7;
+  }
+
+  .choice-wrap {
+    display: flex; gap: 1.6rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 0.5rem;
+  }
+
+  .choice-btn {
+    position: relative; padding: 1.1rem 3rem;
+    font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic;
+    letter-spacing: 0.04em; border: none; cursor: pointer;
+    border-radius: 2px; overflow: hidden; transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .choice-btn::before {
+    content: ''; position: absolute; inset: 0;
+    opacity: 0; transition: opacity 0.3s;
+    background: rgba(255,255,255,0.08);
+  }
+  .choice-btn:hover::before { opacity: 1; }
+  .choice-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(200,80,107,0.4); }
+
+  .btn-love {
+    background: linear-gradient(135deg, var(--rose), var(--mauve));
+    color: #fff;
+    box-shadow: 0 6px 30px rgba(200,80,107,0.35);
+  }
+  .btn-wife {
+    background: transparent;
+    color: var(--gold);
+    border: 1.5px solid var(--gold);
+    box-shadow: 0 6px 30px rgba(201,168,76,0.2);
+  }
+  .btn-wife:hover { box-shadow: 0 12px 40px rgba(201,168,76,0.4); }
+
+  .heart-divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 3.5rem auto 0; max-width: 300px;
+  }
+  .heart-divider span { height: 1px; flex: 1; background: rgba(255,255,255,0.12); }
+  .heart-divider .h { color: var(--rose); font-size: 1rem; }
+
+  /* ──── SHARED INNER PAGE STYLES ──── */
+  .inner-page {
+    min-height: 100vh;
+    position: relative; overflow: hidden;
+  }
+
+  .back-btn {
+    position: fixed; top: 1.4rem; left: 1.4rem; z-index: 100;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    color: var(--cream); font-family: 'Montserrat', sans-serif;
+    font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.55rem 1.1rem; border-radius: 2px; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .back-btn:hover { background: rgba(255,255,255,0.15); }
+
+  /* hero section */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 5rem 2rem 4rem;
+    position: relative;
+  }
+
+  .page-eyebrow {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    line-height: 1.08; margin-bottom: 1rem;
+  }
+
+  .page-tagline {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 300; line-height: 1.75;
+    max-width: 520px; color: var(--blush);
+    margin: 0 auto 3.5rem;
+  }
+
+  /* floating emoji hearts */
+  .float-hearts { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .fh {
+    position: absolute; opacity: 0;
+    animation: floatup 5s ease-in infinite;
+    font-size: 1.4rem;
+  }
+  @keyframes floatup {
+    0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+    20%  { opacity: 0.7; }
+    100% { transform: translateY(-80vh) scale(1.2); opacity: 0; }
+  }
+
+  /* quote cards */
+  .quotes-section {
+    padding: 4rem 1.5rem 6rem;
+    max-width: 900px; margin: 0 auto;
+  }
+  .section-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.65rem; letter-spacing: 0.38em; text-transform: uppercase;
+    color: var(--gold); text-align: center; margin-bottom: 3rem;
+  }
+
+  .cards-grid {
+    display: grid; gap: 1.8rem;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+
+  .q-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px; padding: 2.2rem 1.8rem;
+    position: relative; transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .q-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 50px rgba(200,80,107,0.2);
+  }
+  .q-card .big-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; line-height: 0.6; color: var(--rose);
+    opacity: 0.25; position: absolute; top: 1rem; left: 1.2rem;
+  }
+  .q-card .quote-text {
+    font-size: 1.05rem; line-height: 1.75; font-style: italic;
+    color: var(--cream); padding-top: 1.5rem; position: relative; z-index: 1;
+  }
+  .q-card .quote-attr {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); margin-top: 1.2rem; opacity: 0.8;
+  }
+
+  /* cute features strip */
+  .features-strip {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4rem;
+    padding: 2rem 1.5rem 5rem; max-width: 860px; margin: 0 auto;
+  }
+  .feat {
+    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 50%; width: 120px; height: 120px;
+    justify-content: center; text-align: center;
+    transition: background 0.3s; font-size: 0.72rem;
+    color: var(--blush); font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.04em;
+  }
+  .feat:hover { background: rgba(200,80,107,0.1); }
+  .feat .feat-icon { font-size: 2rem; }
+
+  /* message block */
+  .message-block {
+    max-width: 660px; margin: 0 auto 6rem;
+    text-align: center; padding: 0 1.5rem;
+  }
+  .message-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.5rem); font-style: italic;
+    color: var(--rose); margin-bottom: 1.4rem;
+  }
+  .message-block p {
+    font-size: 1.05rem; line-height: 1.85; font-weight: 300; color: var(--blush);
+  }
+
+  /* LOVE page specific */
+  #love-page .inner-page {
+    background: radial-gradient(ellipse at 70% 10%, #3a0d1e 0%, var(--deep) 65%);
+  }
+
+  /* WIFE page specific */
+  #wife-page .inner-page {
+    background: radial-gradient(ellipse at 20% 15%, #1c0a2e 0%, #1A0A10 65%);
+  }
+  #wife-page .page-title { color: #e8d5ff; }
+  #wife-page .q-card:hover { box-shadow: 0 16px 50px rgba(150,80,200,0.25); }
+  #wife-page .feat:hover { background: rgba(150,80,200,0.12); }
+  #wife-page .message-block h3 { color: #b890f0; }
+  #wife-page .q-card .big-quote { color: #9b59b6; }
+
+  /* countdown */
+  .countdown-box {
+    display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+    padding: 2rem 1.5rem; margin-bottom: 3rem;
+  }
+  .cd-unit {
+    display: flex; flex-direction: column; align-items: center; gap: 0.3rem;
+  }
+  .cd-num {
+    font-family: 'Playfair Display', serif; font-size: 3.5rem;
+    line-height: 1; color: var(--cream);
+  }
+  .cd-label {
+    font-family: 'Montserrat', sans-serif; font-size: 0.6rem;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold);
+  }
+
+  /* sparkle burst */
+  .sparkle {
+    display: inline-block;
+    animation: sparkle-pulse 2s ease-in-out infinite;
+  }
+  @keyframes sparkle-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.6; transform: scale(1.15); }
+  }
+
+  /* footer ribbon */
+  .footer-ribbon {
+    text-align: center; padding: 2rem 1rem 3rem;
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: 1rem; color: rgba(255,255,255,0.3);
+  }
+  .footer-ribbon span { color: var(--rose); }
+
+  @media (max-width: 500px) {
+    .choice-wrap { flex-direction: column; align-items: center; }
+    .choice-btn { width: 220px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ LANDING ════════════════ -->
+<div id="landing" class="page active">
+  <div class="float-hearts" id="landing-hearts"></div>
+  <div class="landing-inner">
+    <p class="landing-eyebrow">A message written just for you</p>
+    <h1 class="landing-title">
+      Happy<br><em>Birthday,</em><br>My Pondatii
+    </h1>
+    <p class="landing-sub">
+      Before you open your gift, I will tell you —<br>
+      Please accept my sorry for hurting you?
+    </p>
+    <div class="choice-wrap">
+      <button class="choice-btn btn-love" onclick="showPage('love-page')">
+        🌹 My Love
+      </button>
+      <button class="choice-btn btn-wife" onclick="showPage('wife-page')">
+        💍 My Wife
+      </button>
+    </div>
+    <div class="heart-divider">
+      <span></span>
+      <span class="h">♥</span>
+      <span></span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════ LOVE PAGE ════════════════ -->
+<div id="love-page" class="page">
+  <button class="back-btn" onclick="showPage('landing')">← Back</button>
+  <div class="inner-page">
+    <div class="float-hearts" id="love-hearts"></div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <p class="page-eyebrow">For the fire in my soul</p>
+      <h2 class="page-title">You Are My<br><span style="color:var(--rose); font-style:italic;">love</span></h2>
+      <p class="page-tagline">
+        From the very first moment I saw you, I knew —<br>
+        the universe had spent lifetimes aligning our stars.
+      </p>
+    </div>
+
+    <!-- Cute Feature Icons -->
+    <div class="features-strip">
+      <div class="feat"><span class="feat-icon">💌</span>Love Letters</div>
+      <div class="feat"><span class="feat-icon">🌹</span>Roses for You</div>
+      <div class="feat"><span class="feat-icon">🌙</span>Midnight Kisses</div>
+      <div class="feat"><span class="feat-icon">✨</span>Magic Moments</div>
+      <div class="feat"><span class="feat-icon">🫶</span>Endless Hugs</div>
+      <div class="feat"><span class="feat-icon">🕯️</span>Candlelit Nights</div>
+    </div>
+
+    <!-- Quotes -->
+    <div class="quotes-section">
+      <p class="section-label">Words my heart chose for you</p>
+      <div class="cards-grid">
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">You are the answer to every prayer I didn't know I was whispering.</p>
+          <p class="quote-attr">— always yours</p>
+        </div>
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">In a world of a million sunsets, you are the only sky I want to watch.</p>
+          <p class="quote-attr">— with all my love</p>
+        </div>
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">Every heartbeat I have belongs to you — always has, always will.</p>
+          <p class="quote-attr">— your person</p>
+        </div>
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">Meeting you was not an accident; it was the universe keeping its promise to me.</p>
+          <p class="quote-attr">— written in the stars</p>
+        </div>
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">I don't need a map anymore — you are the place I was always trying to find.</p>
+          <p class="quote-attr">— home is you</p>
+        </div>
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">Loving you feels like breathing — effortless, necessary, and the most beautiful thing I do.</p>
+          <p class="quote-attr">— forever and beyond</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal Message -->
+    <div class="message-block">
+      <h3>"Today, the world gets a little brighter —<br>because you were born into it."</h3>
+      <p>
+        Happy birthday,Giri. Enagu unna santhoshama paaththukanum dii, aana ennala atha panna mudila dii,
+        aana unna na kandipa santhosama paathupan enna nambu sela peru gaaga unna hurt pannitan inime ithu nadagaama 
+        na paathukaran , I love you. 🌹
+      </p>
+    </div>
+
+    <div class="footer-ribbon">made with <span>♥</span> just for you</div>
+  </div>
+</div>
+
+<!-- ════════════════ WIFE PAGE ════════════════ -->
+<div id="wife-page" class="page">
+  <button class="back-btn" onclick="showPage('landing')">← Back</button>
+  <div class="inner-page">
+    <div class="float-hearts" id="wife-hearts"></div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <p class="page-eyebrow" style="color:#c9a8f0;">For my partner, my universe</p>
+      <h2 class="page-title">My Pondatii<br><span style="color:#b890f0; font-style:italic;">Wife &amp; Soulmate</span></h2>
+      <p class="page-tagline" style="color:#d8c8f0;">
+        You didn't just marry me — you became the reason<br>
+        I wake up smiling every single morning.
+      </p>
+    </div>
+
+    <!-- Cute Feature Icons -->
+    <div class="features-strip">
+      <div class="feat"><span class="feat-icon">💍</span>Our Vows</div>
+      <div class="feat"><span class="feat-icon">🏠</span>Our Home</div>
+      <div class="feat"><span class="feat-icon">💜</span>Deep Bond</div>
+      <div class="feat"><span class="feat-icon">☕</span>Cozy Mornings</div>
+      <div class="feat"><span class="feat-icon">🌸</span>Gentle Grace</div>
+      <div class="feat"><span class="feat-icon">🌟</span>Lifetime Promise</div>
+    </div>
+
+    <!-- Quotes -->
+    <div class="quotes-section">
+      <p class="section-label" style="color:#c9a8f0;">Words woven into our story</p>
+      <div class="cards-grid">
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">You are not just my wife — you are the dream I get to live every single day.</p>
+          <p class="quote-attr">— your husband, always</p>
+        </div>
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">The day I married you was the day my life finally made complete sense.</p>
+          <p class="quote-attr">— with my whole heart</p>
+        </div>
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">You are the grace in my mornings and the peace in my nights. My everything.</p>
+          <p class="quote-attr">— your partner in all things</p>
+        </div>
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">If I had a thousand lives, I'd spend every single one finding my way back to you.</p>
+          <p class="quote-attr">— always choosing you</p>
+        </div>
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">Our love isn't loud — it's the quiet, constant warmth that makes life worth living.</p>
+          <p class="quote-attr">— in the small moments</p>
+        </div>
+        <div class="q-card">
+          <div class="big-quote">"</div>
+          <p class="quote-text">You carry so much beauty inside you — and I am the luckiest soul alive to witness it.</p>
+          <p class="quote-attr">— endlessly grateful</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal Message -->
+    <div class="message-block">
+      <h3 style="color:#b890f0;">"You are not just my wife —<br>you are my favourite story."</h3>
+      <p style="color:#d8c8f0;">
+        Happy birthday, siluku. Thank you for choosing me, day after day.
+        Thank you for your laughter, your patience, your quiet strength.
+        You deserve every beautiful thing the world has to offer — starting with this:
+        I am endlessly, utterly, completely in love with you. 💜
+      </p>
+    </div>
+
+    <!-- Countdown (anniversary-flavored) -->
+    <div style="text-align:center; margin-bottom:1rem;">
+      <p class="section-label" style="color:#c9a8f0;">Days we've shared together</p>
+    </div>
+    <div class="countdown-box">
+      <div class="cd-unit"><span class="cd-num sparkle" id="days-count">—</span><span class="cd-label">Days</span></div>
+      <div class="cd-unit"><span class="cd-num sparkle" id="hours-count">—</span><span class="cd-label">Hours</span></div>
+      <div class="cd-unit"><span class="cd-num sparkle" id="mins-count">—</span><span class="cd-label">Minutes</span></div>
+    </div>
+
+    <div class="footer-ribbon">a lifetime of love, beginning with today <span>♥</span></div>
+  </div>
+</div>
+
+<script>
+  // ── Page navigation ──
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+    if (id === 'love-page')  spawnHearts('love-hearts',  '🌹❤️💕✨🌸');
+    if (id === 'wife-page')  spawnHearts('wife-hearts',  '💜💍🌸✨💫');
+  }
+
+  // ── Falling petals on landing ──
+  const landingHearts = document.getElementById('landing-hearts');
+  const emojis = ['🌹','💖','✨','🌸','💫','❤️','🌺'];
+  function addPetal() {
+    const el = document.createElement('span');
+    el.className = 'petal';
+    el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.animationDuration = (4 + Math.random() * 5) + 's';
+    el.style.animationDelay = (Math.random() * 3) + 's';
+    el.style.fontSize = (0.8 + Math.random() * 1) + 'rem';
+    landingHearts.appendChild(el);
+    setTimeout(() => el.remove(), 9000);
+  }
+  setInterval(addPetal, 500);
+  for (let i = 0; i < 12; i++) addPetal();
+
+  // ── Floating hearts on inner pages ──
+  function spawnHearts(containerId, chars) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    container.innerHTML = '';
+    const charArr = [...chars];
+    for (let i = 0; i < 18; i++) {
+      const el = document.createElement('span');
+      el.className = 'fh';
+      el.textContent = charArr[Math.floor(Math.random() * charArr.length)];
+      el.style.left = (5 + Math.random() * 90) + 'vw';
+      el.style.bottom = '-2rem';
+      el.style.animationDuration = (4 + Math.random() * 5) + 's';
+      el.style.animationDelay = (Math.random() * 8) + 's';
+      el.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+      container.appendChild(el);
+    }
+  }
+
+  // ── Days together counter (edit the date below!) ──
+  function updateCounter() {
+    // ← Change this to your wedding / together date:
+    const startDate = new Date('2020-01-01T00:00:00');
+    const now = new Date();
+    const diff = now - startDate;
+    const totalDays  = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const totalHours = Math.floor(diff / (1000 * 60 * 60));
+    const totalMins  = Math.floor(diff / (1000 * 60));
+    document.getElementById('days-count').textContent  = totalDays.toLocaleString();
+    document.getElementById('hours-count').textContent = totalHours.toLocaleString();
+    document.getElementById('mins-count').textContent  = totalMins.toLocaleString();
+  }
+  updateCounter();
+  setInterval(updateCounter, 60000);
+</script>
+</body>
+</html>
